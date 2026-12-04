@@ -10,7 +10,7 @@ Claude gets the data of the CFO Talks orgs that you are a member of, can run SQL
 
 | Tool | What it gives |
 |---|---|
-| `list_orgs` | Your orgs: ID, slug and name. The other tools take the org ID. |
+| `list_orgs` | Your orgs: ID, slug and name. `query_data` takes the slug. The other tools take the org ID. |
 | `list_synthetic_accounts` | The synthetic accounts of the org's chart of accounts: code, name, category and type. |
 | `list_analytic_accounts` | The analytic accounts under one synthetic account: code, name, category and type. |
 | `list_plans` | The financial plans of the org, newest first: ID, name and creation time. |
@@ -35,7 +35,7 @@ The skill `cfo` tells Claude how to use the connector:
 - If you do not name the org, Claude asks for it and offers your orgs.
 - Before Claude creates a plan, it asks for the granularity (yearly, quarterly, monthly or weekly) and then for the first and the last year, quarter, month or week.
 - Before Claude queries the journal, it asks for the granularity and then for the year, quarter, month or week.
-- To read the data of an org, Claude lists the tables first and then writes SQL. It uses the journal tool and the account tools only for an org with no gold data.
+- To read the data of an org, Claude lists the tables of its gold database first and then writes SQL. When the gold database has no table for the question, Claude uses the account tools and the journal tool.
 - Before Claude edits a plan, it opens the plan in the plan view. It edits from your next message.
 - When you ask Claude to plan, it writes the numbers into the plan, not only into the chat.
 - Claude formats the cells that it writes: each number gets a number format, and the formats are consistent across the plan.
