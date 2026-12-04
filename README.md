@@ -10,7 +10,7 @@ Claude gets the data of the CFO Talks orgs that you are a member of, can run SQL
 
 | Tool | What it gives |
 |---|---|
-| `list_orgs` | Your orgs: ID, slug and name. `query_data` takes the slug. The other tools take the org ID. |
+| `list_orgs` | Your orgs: ID, slug and name. The other tools take the org ID. |
 | `list_synthetic_accounts` | The synthetic accounts of the org's chart of accounts: code, name, category and type. |
 | `list_analytic_accounts` | The analytic accounts under one synthetic account: code, name, category and type. |
 | `list_plans` | The financial plans of the org, newest first: ID, name and creation time. |

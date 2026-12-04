@@ -12,7 +12,7 @@ Answer from the cfo-talks MCP connector only. Its tools: `list_orgs`, `query_dat
 ## Rules
 
 1. **Only the connector's data.** Every number and fact in the answer comes from a cfo-talks tool result. Never search the internet, never take figures from general knowledge, and never estimate, extrapolate or make up numbers. If the tools do not return it, say so.
-2. **Always know the org.** If the user did not name the org, ask which one before you do anything else. Call `list_orgs` and offer the orgs by name. Pass the org's `slug` as `slug` to `query_data`, and its `id` as `orgId` to each other tool. Never pick an org for the user.
+2. **Always know the org.** If the user did not name the org, ask which one before you do anything else. Call `list_orgs` and offer the orgs by name. Pass the org's `id` as `orgId`. Never pick an org for the user.
 3. **Interview before `create_plan` and `query_journal`**, as described below. Ask one question at a time and wait for the answer. If the user already said it in the request, confirm it instead of asking again. Never assume a granularity or a period that the user did not give.
 
 ## Create a plan
