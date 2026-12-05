@@ -4,7 +4,7 @@ This plugin connects Claude to [CFO Talks](https://cfotalks.eu). It contains one
 
 ## What the connector gives
 
-Claude gets the data of the CFO Talks orgs that you are a member of, can create financial plans in them, and can open a plan in the plan view. Claude does not see other orgs.
+Claude gets the data of the CFO Talks orgs that you are a member of, can run SQL on it, can create financial plans in the orgs, and can open a plan in the plan view. Claude does not see other orgs.
 
 <!-- One row for each tool of the MCP server and of the plan view. When a tool is added, renamed or removed, change this table. -->
 
@@ -19,6 +19,7 @@ Claude gets the data of the CFO Talks orgs that you are a member of, can create 
 | `get_plan_sheet` | The non-empty cells of one sheet, by A1 address: the value, or the formula and its last calculated value. Also the formats of the cells, as ranges: number format, bold, alignment and background. |
 | `open_plan` | Opens one plan in the plan view: a spreadsheet in the conversation or in the side panel. |
 | `query_journal` | The net turnover of accounts from the journal entries, for each year, quarter, month or ISO week of a period. A synthetic account includes the entries of all its analytic accounts. |
+| `query_data` | Runs 1 read-only SQL statement (DuckDB) on the data of the org and returns the rows as CSV text. A result has at most 1,000 rows and 50,000 characters. |
 | `edit_plan_sheet` | A tool of the plan view. Writes values, formulas and formats (number format, bold, alignment, background) into the cells of the open plan. Claude gets it with your next message after `open_plan`, while the view is open. |
 | `add_plan_sheet` | A tool of the plan view. Adds an empty sheet to the open plan, with a name and a place in the tab row. Claude gets it with your next message after `open_plan`, while the view is open. |
 | `get_plan_snapshot` | Only the plan view calls it. Loads the plan into the view. |
@@ -34,6 +35,7 @@ The skill `cfo` tells Claude how to use the connector:
 - If you do not name the org, Claude asks for it and offers your orgs.
 - Before Claude creates a plan, it asks for the granularity (yearly, quarterly, monthly or weekly) and then for the first and the last year, quarter, month or week.
 - Before Claude queries the journal, it asks for the granularity and then for the year, quarter, month or week.
+- To read the data of an org, Claude lists the tables of its gold database first and then writes SQL. When the gold database has no table for the question, Claude uses the account tools and the journal tool.
 - Before Claude edits a plan, it opens the plan in the plan view. It edits from your next message.
 - When you ask Claude to plan, it writes the numbers into the plan, not only into the chat.
 - Claude formats the cells that it writes: each number gets a number format, and the formats are consistent across the plan.
