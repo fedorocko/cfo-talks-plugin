@@ -1,7 +1,7 @@
 {
   "name": "cfo-talks",
-  "version": "1.5.0",
-  "description": "MCP connector to CFO Talks: Claude gets the orgs that you are a member of, their charts of accounts (synthetic and analytic accounts), the net turnover of their accounts from the journal and their financial plans with the cells of each sheet, creates new plans, opens a plan in a spreadsheet view and edits it there.",
+  "version": "2.0.0",
+  "description": "MCP connector to CFO Talks: Claude gets the orgs that you are a member of and runs read-only SQL on the data of each org.",
   "author": {
     "name": "Peter Fedorocko"
   },
