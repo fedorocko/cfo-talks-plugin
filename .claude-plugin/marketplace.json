@@ -8,7 +8,7 @@
       "name": "cfo-talks",
       "source": "./cfo-talks",
       "description": "The CFO Talks connector: your orgs and the data of each org in Claude, through read-only SQL.",
-      "version": "2.0.0"
+      "version": "2.1.0"
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "name": "cfo-talks",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "MCP connector to CFO Talks: Claude gets the orgs that you are a member of and runs read-only SQL on the data of each org.",
   "author": {
     "name": "Peter Fedorocko"
