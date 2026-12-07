@@ -33,7 +33,7 @@ Only when the user asks to publish an Excel workbook or a report that you made i
 1. Know the org (rule 2).
 2. Publish the file that the user saw. Do not change it before the publish.
 3. Choose the path: folders and a file name with its extension, `.xlsx` for a workbook and `.html` for a report. Use the path that the user names. A report is 1 HTML file with no other file next to it. A file with the same path is replaced.
-4. Call `list_files`. When it has the key of the path, ask the user whether to replace the file: `publish_file` replaces it, and the old file is lost.
+4. Call `list_files`. When it has the key of the path, ask the user whether to replace the file: `publish_file` replaces it, and the old file is lost. When the result has `note` and does not have the key of the path, the path can have an older file that is not in the list: ask the user whether to publish.
 5. Call `publish_file`. Then send the file with 1 `curl` command, as the description of the tool says.
 6. The file is published only when `curl` prints `204`. Report `uploadFormFields.key`. Else report the `<Code>` and the `<Message>` of S3.
 7. When `curl` cannot connect, tell the user to add the host of `uploadUrl` in **Settings → Capabilities → Allowed websites**.

@@ -1,7 +1,7 @@
 {
   "name": "cfo-talks",
   "version": "2.2.0",
-  "description": "MCP connector to CFO Talks: Claude gets the orgs that you are a member of, runs read-only SQL on the data of each org, and publishes an Excel workbook (.xlsx) or an HTML report (.html) that it made to the data lake of an org.",
+  "description": "MCP connector to CFO Talks: Claude gets the orgs that you are a member of, runs read-only SQL on the data of each org, publishes an Excel workbook (.xlsx) or an HTML report (.html) that it made to the data lake of an org, and lists the published files.",
   "author": {
     "name": "Peter Fedorocko"
   },
