@@ -10,7 +10,7 @@ Claude gets the CFO Talks orgs that you are a member of, can run read-only SQL o
 
 | Tool | What it gives |
 |---|---|
-| `list_orgs` | Your orgs: ID, slug and name. `query_data` takes the org ID. |
+| `list_orgs` | Your orgs: ID, slug and name. The other tools take the org ID. |
 | `query_data` | Runs 1 read-only SQL statement (DuckDB) on the data of the org and returns the rows as CSV text. A result has at most 1,000 rows and 50,000 characters. |
 | `publish_file` | Publishes a file that Claude made to the data lake of the org: an Excel workbook (`.xlsx`) or an HTML report (`.html`), 10 MB at most. Claude gets an upload form and sends the file from its sandbox. A file with the same path is replaced. |
 
