@@ -7,8 +7,8 @@
     {
       "name": "cfo-talks",
       "source": "./cfo-talks",
-      "description": "The CFO Talks connector: your orgs and the data of each org in Claude, through read-only SQL. Claude can also publish an Excel workbook (.xlsx) or an HTML report (.html) that it made to the data lake of an org.",
-      "version": "2.1.0"
+      "description": "The CFO Talks connector: your orgs and the data of each org in Claude, through read-only SQL. Claude can also publish an Excel workbook (.xlsx) or an HTML report (.html) that it made to the data lake of an org, and list the published files.",
+      "version": "2.2.0"
     }
   ]
 }

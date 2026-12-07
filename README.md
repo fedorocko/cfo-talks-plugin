@@ -4,7 +4,7 @@ This plugin connects Claude to [CFO Talks](https://cfotalks.eu). It contains one
 
 ## What the connector gives
 
-Claude gets the CFO Talks orgs that you are a member of, can run read-only SQL on the data of each org, and can publish a file that it made to the data lake of an org. Claude does not see other orgs.
+Claude gets the CFO Talks orgs that you are a member of, can run read-only SQL on the data of each org, can publish a file that it made to the data lake of an org, and can list the published files. Claude does not see other orgs.
 
 <!-- One row for each tool of the MCP server. When a tool is added, renamed or removed, change this table. -->
 
@@ -13,6 +13,7 @@ Claude gets the CFO Talks orgs that you are a member of, can run read-only SQL o
 | `list_orgs` | Your orgs: ID, slug and name. The other tools take the org ID. |
 | `query_data` | Runs 1 read-only SQL statement (DuckDB) on the data of the org and returns the rows as CSV text. A result has at most 1,000 rows and 50,000 characters. |
 | `publish_file` | Publishes a file that Claude made to the data lake of the org: an Excel workbook (`.xlsx`) or an HTML report (`.html`), 10 MB at most. Claude gets an upload form and sends the file from its sandbox. A file with the same path is replaced. |
+| `list_files` | The files in the output folders of the org, newest first: key, size and time. At most 200 files. |
 
 You do not call the tools yourself. Ask Claude a question, for example "Which tables does my org have?", and Claude calls the tools that it needs.
 
@@ -23,6 +24,7 @@ The skill `cfo` tells Claude how to use the connector:
 - Claude answers only from the data of the tools. It does not search the internet and does not make up numbers.
 - If you do not name the org, Claude asks for it and offers your orgs.
 - To read the data of an org, Claude lists the tables of its gold database first and then writes SQL.
+- Before Claude publishes a file, it checks the path with `list_files`. When the path has a file, Claude asks you before it replaces the file.
 
 ## Publish a file
 
